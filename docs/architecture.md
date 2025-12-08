@@ -9,19 +9,19 @@ Aplicația este compusă dintr-un server backend (scris în Bun) care servește 
 ```text
 User
  │
- ├─ HTTP Request ────────────────────────┐
- │                                       ▼
- │                                  Bun Server
- │                                       │
- │◄─ Static Files (HTML, CSS, JS) ───────┤
- │                                       │
- │                                       ├── API Request (/api/tts) ──► TTS Handler
- │                                       │                                   │
- │                                       │                                   └──► Google Gemini API
- │                                       │
- │                                       └── API Request (/api/vocab) ─► Vocab Handler
- │                                                                           │
- │                                                                           └──► vocab.ro.json
+ ├─ HTTP Request ──────┐
+ │                     ▼
+ │                 Bun Server
+ │                     │
+ │◄─ Static Files  ────┤
+ │                     │
+ │                     ├── API Request (/api/tts) ──► TTS Handler
+ │                     │                                   │
+ │                     │                                   └──► Google Gemini API
+ │                     │
+ │                     └── API Request (/api/vocab) ─► Vocab Handler
+ │                                                         │
+ │                                                         └──► vocab.ro.json
 ```
 
 ## Componente
