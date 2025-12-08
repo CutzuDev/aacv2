@@ -1,29 +1,28 @@
-# Tehnologii Folosite
+# Tehnologii Utilizate
 
-## 1. **Bun** (https://bun.sh)
+Acest proiect utilizează un stack modern și performant, centrat în jurul ecosistemului Bun.
 
-Runtime JavaScript/TypeScript rapid (alternativă la Node.js). Vine cu bundler, package manager, și test runner integrat.
+## Core
 
-## 2. **TypeScript** (https://www.typescriptlang.org)
+- **[Bun](https://bun.sh/)**: Un runtime JavaScript all-in-one, care servește ca:
 
-JavaScript cu tipuri statice. Previne multe bug-uri prin verificarea tipurilor la compilare.
+  - **Runtime**: Execută codul server-side (înlocuitor pentru Node.js).
+  - **Package Manager**: Instalează dependențele mult mai rapid decât npm.
+  - **Bundler**: Compilează și împachetează codul TypeScript pentru browser.
+  - **Test Runner**: (Opțional, suportat nativ).
 
-## 3. **esbuild** (https://esbuild.github.io)
+- **[TypeScript](https://www.typescriptlang.org/)**: Limbajul principal de programare, oferind siguranță a tipurilor și o experiență de dezvoltare superioară.
 
-Bundler extrem de rapid care împachetează toate modulele TypeScript într-un singur fișier JavaScript.
+## Frontend
 
-## 4. **Web Speech API** (https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
+- **HTML5 & CSS3**: Interfața este construită folosind HTML semantic și CSS modern (Vanilla), fără framework-uri grele de UI.
+- **Vanilla JavaScript (TypeScript)**: Logica de pe client este scrisă în TypeScript și compilată în JavaScript standard, asigurând performanță maximă și dependențe minime.
 
-API nativ al browserului pentru text-to-speech (sinteza vocală). Funcționează fără server!
+## Backend & API
 
-## 5. **Drag and Drop API** (https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API)
+- **Bun.serve()**: Serverul HTTP nativ din Bun, folosit pentru a servi fișierele statice și a gestiona request-urile API.
+- **[Google GenAI SDK](https://www.npmjs.com/package/@google/genai)**: Folosit pentru integrarea cu modelul **Gemini 2.5 Flash** pentru generarea sintezei vocale (Text-to-Speech) în limba română.
 
-API nativ al browserului pentru drag & drop. Permite rearanjarea cuvintelor.
+## Utilitare
 
-## 6. **Fetch API** (https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
-
-API modern pentru cereri HTTP. Înlocuiește XMLHttpRequest-ul vechi.
-
-## 7. **Vercel** (https://vercel.com)
-
-Platformă de hosting pentru aplicații web moderne. Deploy automat la fiecare push pe GitHub.
+- **Esbuild**: Folosit intern de Bun pentru transpiler și bundler, dar și configurat explicit în scripturile din `package.json` pentru build-ul de frontend.

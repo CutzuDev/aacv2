@@ -1,20 +1,34 @@
-# Ce Este Web Development? (Ghid Rapid)
+# Noțiuni de Bază în Dezvoltarea Web
 
-## Client vs Server
+Dacă ești la început de drum, acest ghid îți va explica conceptele fundamentale folosite în acest proiect.
 
-- **Client** = browser-ul tău (Chrome, Firefox, etc.) care rulează cod JavaScript și afișează HTML/CSS
-- **Server** = un computer care primește cereri (requests) de la client și trimite înapoi date sau pagini web
-- **Frontend** = ceea ce vezi și interacționezi în browser (HTML, CSS, JavaScript)
-- **Backend** = codul care rulează pe server și gestionează datele
+## 1. HTML (HyperText Markup Language)
 
-## Cum Funcționează o Aplicație Web?
+HTML este scheletul oricărei pagini web. Definește structura și conținutul.
 
-1. Scrii un URL în browser sau apeși un buton
-2. Browser-ul trimite o **cerere HTTP** către server
-3. Serverul procesează cererea și trimite înapoi un **răspuns** (HTML, JSON, imagini, etc.)
-4. Browser-ul primește răspunsul și îl afișează
+- **Tag-uri**: Elementele sunt definite între paranteze unghiulare (ex: `<button>`, `<div>`).
+- **Atribute**: Oferă informații suplimentare (ex: `class="btn"`, `id="app"`).
+- **DOM (Document Object Model)**: Reprezentarea arborescentă a HTML-ului pe care browserul o construiește și pe care JavaScript o poate manipula.
 
-## TypeScript vs JavaScript
+## 2. CSS (Cascading Style Sheets)
 
-- **JavaScript** = limbajul nativ al browserului, rulează oriunde (browser + server)
-- **TypeScript** = JavaScript cu tipuri (verifică erorile înainte de a rula codul). Se "compilează" în JavaScript normal
+CSS se ocupă de aspectul vizual.
+
+- **Selectori**: Aleg elementele pe care să le stilizeze (ex: `.btn` selectează toate elementele cu clasa "btn").
+- **Proprietăți**: Definesc stilul (ex: `color: red;`, `font-size: 16px;`).
+- **Responsive Design**: Tehnici (precum Media Queries) pentru a face site-ul să arate bine pe orice ecran (mobil, tabletă, desktop).
+
+## 3. JavaScript / TypeScript
+
+JavaScript este "creierul" paginii, permițând interactivitate. TypeScript este o versiune îmbunătățită a JavaScript care adaugă tipuri statice.
+
+- **Variabile**: Stochează date (ex: `const nume = "Ana";`).
+- **Funcții**: Blocuri de cod reutilizabile.
+- **Evenimente**: Acțiuni la care codul reacționează (ex: `click`, `dragstart`).
+- **Async/Await**: Modul modern de a gestiona operații care durează (cum ar fi cererile către server), fără a bloca interfața.
+
+## 4. Modelul Client-Server
+
+- **Clientul (Browserul)**: Cere informații (pagini, date).
+- **Serverul**: Primește cererea, procesează datele și trimite răspunsul înapoi.
+- În acest proiect, când apeși "Vorbește", clientul trimite textul la server, serverul îl trimite la Google, primește audio-ul și îl trimite înapoi la client.

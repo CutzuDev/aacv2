@@ -1,57 +1,57 @@
-# Cum Să Lucrezi cu Proiectul
+# Getting Started
 
-## 1. Instalarea Dependințelor
+Acest ghid te va ajuta să configurezi și să rulezi proiectul **AAC Română** pe mașina ta locală.
 
-```bash
-bun install
-```
+## Cerințe preliminare
 
-**Ce face?** Descarcă toate librăriile necesare (TypeScript, esbuild, etc.).
+- **Bun**: Acest proiect folosește [Bun](https://bun.sh/) ca runtime, package manager și bundler. Asigură-te că îl ai instalat:
+  ```bash
+  curl -fsSL https://bun.sh/install | bash
+  ```
 
-## 2. Pornirea Serverului de Dezvoltare
+## Instalare
+
+1.  **Clonează repository-ul:**
+
+    ```bash
+    git clone <repository-url>
+    cd aac-romanian-bun
+    ```
+
+2.  **Instalează dependențele:**
+
+    ```bash
+    bun install
+    ```
+
+3.  **Configurare variabile de mediu:**
+    Creează un fișier `.env` în rădăcina proiectului și adaugă cheia API pentru Google Gemini (necesară pentru funcționalitatea Text-to-Speech):
+    ```env
+    GEMINI_API_KEY=cheia_ta_aici
+    ```
+
+## Rulare în modul de dezvoltare
+
+Pentru a porni serverul de dezvoltare (care include watch mode pentru frontend și backend):
 
 ```bash
 bun run dev
 ```
 
-**Ce face?**
+Aplicația va fi accesibilă la `http://localhost:3000`.
 
-- Pornește compilarea automată a `src/app.ts` → `public/app.js`
-- Pornește serverul local pe `http://localhost:3000`
-- La fiecare modificare în cod, recompilează automat
+## Construire pentru producție
 
-**Cum testezi?** Deschide browser-ul la `http://localhost:3000`.
-
-## 3. Build pentru Production
+Pentru a construi fișierele frontend optimizate pentru producție:
 
 ```bash
 bun run build
 ```
 
-**Ce face?** Compilează codul TypeScript într-un singur fișier `app.js` optimizat, fără watch mode.
+## Rulare server producție
 
-## 4. Modificarea Vocabularului
+După construire, poți rula serverul:
 
-Editează `public/vocab.ro.json`:
-
-```json
-{ "text": "cuvânt nou", "type": "verb", "emoji": "🎯" }
+```bash
+bun start
 ```
-
-Reîmprospătează pagina în browser pentru a vedea modificările.
-
-## 5. Modificarea Stilurilor
-
-Editează `public/style.css`:
-
-```css
-.word-tile {
-  background-color: red;
-}
-```
-
-Reîmprospătează pagina pentru a vedea modificările.
-
-## 6. Modificarea Logicii
-
-Editează `src/app.ts`, salvează, și esbuild va recompila automat. Reîmprospătează browser-ul.

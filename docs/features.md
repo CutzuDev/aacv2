@@ -1,35 +1,26 @@
-# Funcționalități Principale
+# Funcționalități
 
-## 1. **Grid Interactiv de Cuvinte**
+Aplicația **AAC Română** oferă un set de instrumente pentru a facilita comunicarea persoanelor cu dificultăți de vorbire.
 
-- Afișează cuvinte organizate pe categorii
-- Fiecare cuvânt are emoji asociat
-- Click pe cuvânt → se adaugă în propoziție
+## 1. Construirea Propozițiilor
 
-## 2. **Filtrare pe Categorii**
+- **Selecție Vizuală**: Utilizatorii pot selecta cuvinte dintr-o grilă predefinită. Fiecare cuvânt este însoțit de un emoji relevant pentru a facilita recunoașterea vizuală.
+- **Categorii**: Cuvintele sunt organizate în categorii semantice (ex: Pronume, Verbe, Descriptori, Social, Acasă, Școală) pentru o navigare rapidă.
+- **Filtrare**: Interfața permite filtrarea rapidă a cuvintelor în funcție de categoria selectată.
 
-- Butoane pentru: Toate, Pronume, Verbe, Descrieri, Întrebări, Social, Acasă, Școală, Acțiuni
-- Filtrarea se face în JavaScript (fără server)
+## 2. Editare și Manipulare
 
-## 3. **Construirea Propozițiilor**
+- **Drag & Drop**: Cuvintele adăugate în zona de propoziție pot fi reordonate simplu prin tragere și plasare (drag & drop), permițând corectarea ordinii sintactice.
+- **Ștergere**: Cuvintele pot fi eliminate individual din propoziție.
+- **Golire**: Există un buton dedicat pentru ștergerea întregii propoziții.
 
-- Zona de propoziție unde se adună cuvintele
-- Fiecare cuvânt are buton "×" pentru ștergere
-- Text ascuns care conține propoziția completă
+## 3. Sinteză Vocală (Text-to-Speech)
 
-## 4. **Drag & Drop**
+- **Integrare AI**: Aplicația folosește modelul **Gemini 2.5 Flash** pentru a genera o voce naturală în limba română.
+- **Redare Audio**: La apăsarea butonului "Vorbește", propoziția construită este trimisă la server, transformată în audio și redată automat utilizatorului.
+- **Feedback Vizual**: Butonul își schimbă starea în timpul încărcării și redării pentru a informa utilizatorul.
 
-- Poți trage cuvintele pentru a le reordona
-- Funcționează și pe touch (mobil/tabletă)
-- Animații pentru feedback vizual
+## 4. Interfață Adaptivă (Responsive)
 
-## 5. **Sinteză Vocală**
-
-- Butonul "Vorbește" rostește propoziția
-- Caută automat o voce în limba română
-- Folosește API-ul nativ al browserului (nu necesită internet!)
-
-## 6. **Responsive Design**
-
-- Funcționează pe desktop, tabletă, și mobil
-- Touch-friendly pentru dispozitive mobile
+- **Suport Touch**: Optimizată pentru dispozitive cu ecran tactil (tablete, telefoane), cu suport specific pentru drag & drop tactil.
+- **Design Fluid**: Se adaptează la diferite dimensiuni de ecran, fiind utilizabilă atât pe desktop cât și pe mobil.

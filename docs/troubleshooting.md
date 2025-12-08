@@ -1,21 +1,39 @@
-# Debugging și Troubleshooting
+# Troubleshooting (Depanare)
 
-## Problema: Vocabularul nu se încarcă
+Dacă întâmpini probleme în rularea sau utilizarea aplicației, verifică soluțiile de mai jos.
 
-**Soluție:** Verifică în Console (F12 în browser) dacă există erori la încărcarea `/vocab.ro.json`.
+## Probleme la Instalare/Rulare
 
-## Problema: Drag & drop nu funcționează
+### 1. `bun command not found`
 
-**Soluție:** Verifică dacă elementele au `draggable="true"` și event listeners corecți.
+- **Cauză**: Bun nu este instalat sau nu este în PATH.
+- **Soluție**: Urmează instrucțiunile de instalare de pe [bun.sh](https://bun.sh/). După instalare, poate fi necesar să repornești terminalul.
 
-## Problema: Vocea nu funcționează
+### 2. `Port 3000 is already in use`
 
-**Soluție:** Unele browsere (Safari) necesită interacțiune utilizator înainte de a activa sinteza vocală.
+- **Cauză**: O altă aplicație folosește deja portul 3000.
+- **Soluție**:
+  - Oprește cealaltă aplicație.
+  - Sau rulează serverul pe un alt port: `PORT=3001 bun run dev`.
 
-## Problema: Modificările nu apar
+## Probleme cu Funcționalitatea
 
-**Soluție:**
+### 1. Nu se aude nimic când apăs "Vorbește"
 
-1. Verifică că `bun run dev` rulează
-2. Reîmprospătează pagina (Ctrl+R sau Cmd+R)
-3. Dacă persistă, șterge cache-ul browserului (Ctrl+Shift+R)
+- **Cauză 1**: Cheia API Gemini lipsește sau este invalidă.
+  - **Verificare**: Asigură-te că ai fișierul `.env` cu `GEMINI_API_KEY` corect.
+- **Cauză 2**: Browserul a blocat redarea audio automată.
+  - **Soluție**: Verifică consola browserului (F12) pentru erori. Unele browsere necesită o interacțiune explicită înainte de a permite redarea audio (deși butonul "Vorbește" este o interacțiune explicită, uneori pot apărea probleme).
+- **Cauză 3**: Volumul dispozitivului este oprit.
+
+### 2. Eroare "Nu s-a putut încărca vocabularul"
+
+- **Cauză**: Fișierul `vocab.ro.json` lipsește sau este corupt, sau serverul nu îl poate servi.
+- **Soluție**: Verifică dacă fișierul există în folderul `public` și dacă este un JSON valid.
+
+### 3. Modificările în cod nu se reflectă în browser
+
+- **Cauză**: Scriptul de build nu rulează în mod "watch" sau browserul a cache-uit versiunea veche.
+- **Soluție**:
+  - Asigură-te că rulezi `bun run dev`.
+  - Dă refresh forțat în browser (Ctrl+F5 sau Cmd+Shift+R).
