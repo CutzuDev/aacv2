@@ -6,15 +6,13 @@ Proiectul **AAC Română** urmează o arhitectură simplă, monolitică, optimiz
 
 Aplicația este compusă dintr-un server backend (scris în Bun) care servește atât fișierele statice ale frontend-ului, cât și endpoint-urile API necesare pentru funcționalități dinamice (cum ar fi TTS).
 
-```mermaid
-graph TD
-    User[Utilizator] -->|HTTP Request| Server[Bun Server]
-    Server -->|Static Files (HTML, JS, CSS)| User
-    Server -->|API Request (/api/tts)| TTS_Handler[TTS Handler]
-    Server -->|API Request (/api/vocab)| Vocab_Handler[Vocab Handler]
-    TTS_Handler -->|API Call| Gemini[Google Gemini API]
-    Vocab_Handler -->|Read| JSON[vocab.ro.json]
-```
+### Fluxul de Comunicare
+
+1.  **Utilizatorul** accesează aplicația prin browser.
+2.  **Serverul Bun** răspunde cu fișierele statice (HTML, CSS, JS).
+3.  Pentru funcționalități dinamice:
+    - **Vocabular**: Frontend-ul cere `/api/vocab` -> Serverul citește `vocab.ro.json` -> Trimite datele la Client.
+    - **Text-to-Speech (TTS)**: Frontend-ul trimite text la `/api/tts` -> Serverul apelează **Google Gemini API** -> Serverul primește audio și îl trimite la Client.
 
 ## Componente
 
