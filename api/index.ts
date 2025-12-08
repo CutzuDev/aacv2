@@ -26,7 +26,10 @@ const payload: ApiResponse = {
 };
 
 export default function handler(request: Request): Response {
+  console.log(`[Vocab API] Handling ${request.method} request`);
+
   if (request.method && request.method !== "GET" && request.method !== "HEAD") {
+    console.log(`[Vocab API] Method not allowed: ${request.method}`);
     return new Response("Method Not Allowed", { status: 405 });
   }
 
@@ -39,6 +42,7 @@ export default function handler(request: Request): Response {
     });
   }
 
+  console.log(`[Vocab API] Serving vocabulary payload (size: ${payload.vocab.length} items)`);
   return Response.json(payload, {
     headers: {
       "Cache-Control": "public, max-age=3600"

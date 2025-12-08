@@ -57,13 +57,15 @@ export default async function handler(request: any): Promise<Response> {
   }
 
   if (request.method !== "POST") {
-    return new Response("Method Not Allowed", { 
+    console.warn(`[TTS API] Method ${request.method} not allowed`);
+    return new Response("Method Not Allowed", {
       status: 405,
       headers: corsHeaders
     });
   }
 
   if (!GEMINI_API_KEY) {
+    console.error("[TTS API] GEMINI_API_KEY missing");
     return Response.json(
       { error: "GEMINI_API_KEY nu este configurat" },
       { status: 500, headers: corsHeaders }
@@ -71,22 +73,23 @@ export default async function handler(request: any): Promise<Response> {
   }
 
   try {
-    // Parse request body - handle both Vercel and Bun formats
+    // Parse request body
+    console.log("[TTS API] Parsing request body...");
     let body: TtsRequest;
-    if (typeof request.body === 'string') {
+    if (typeof request.json === 'function') {
+      body = await request.json();
+    } else if (typeof request.body === 'string') {
       body = JSON.parse(request.body);
-    } else if (request.body && typeof request.body === 'object') {
-      body = request.body;
     } else {
-      // For standard Request objects
-      const text = await new Response(request.body).text();
-      body = JSON.parse(text);
+      body = request.body;
     }
-    
+
     const text = body.text?.trim();
     const voiceName = body.voiceName || "Kore";
+    console.log(`[TTS API] Request for text: "${text?.slice(0, 50)}..." with voice: ${voiceName}`);
 
     if (!text || text.length > 500) {
+      console.warn(`[TTS API] Invalid text length: ${text?.length}`);
       return Response.json(
         { error: "Text invalid (max 500 caractere)" },
         { status: 400, headers: corsHeaders }
@@ -95,7 +98,7 @@ export default async function handler(request: any): Promise<Response> {
 
     const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
-    // Conform documentației oficiale
+    console.log("[TTS API] Calling Gemini API...");
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash-preview-tts",
       contents: [{ parts: [{ text: `Pronunta corect in romana: ${text}` }] }],
@@ -112,25 +115,28 @@ export default async function handler(request: any): Promise<Response> {
     const pcmBase64 = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
 
     if (!pcmBase64) {
+      console.error("[TTS API] No audio data received from Gemini");
       return Response.json(
         { error: "Nu s-a primit audio de la Gemini" },
         { status: 500, headers: corsHeaders }
       );
     }
+    console.log(`[TTS API] Received audio data (length: ${pcmBase64.length})`);
 
     // Decodează PCM din base64
     const pcmBuffer = Buffer.from(pcmBase64, "base64");
-    
+
     // Creează WAV header
     const wavHeader = createWavHeader(pcmBuffer.length);
-    
+
     // Combină header-ul cu datele PCM
     const wavBuffer = new Uint8Array(wavHeader.byteLength + pcmBuffer.length);
     wavBuffer.set(new Uint8Array(wavHeader), 0);
     wavBuffer.set(new Uint8Array(pcmBuffer), wavHeader.byteLength);
-    
+
     // Convertește înapoi în base64
     const wavBase64 = Buffer.from(wavBuffer).toString("base64");
+    console.log("[TTS API] Converted to WAV format");
 
     // Returnează WAV complet ca base64
     return Response.json({
@@ -140,7 +146,7 @@ export default async function handler(request: any): Promise<Response> {
       headers: corsHeaders
     });
   } catch (error: any) {
-    console.error("TTS error:", error);
+    console.error("[TTS API] Error:", error);
     return Response.json(
       { error: error?.message || "Eroare internă la procesarea TTS" },
       { status: 500, headers: corsHeaders }

@@ -4,9 +4,18 @@ Acest ghid te va ajuta să configurezi și să rulezi proiectul **AAC Română**
 
 ## Cerințe preliminare
 
-- **Bun**: Acest proiect folosește [Bun](https://bun.sh/) ca runtime, package manager și bundler. Asigură-te că îl ai instalat:
+- **Bun**: Acest proiect folosește [Bun](https://bun.sh/) ca runtime, package manager și bundler.
+
+  **macOS, Linux, WSL:**
+
   ```bash
   curl -fsSL https://bun.sh/install | bash
+  ```
+
+  **Windows:**
+
+  ```powershell
+  powershell -c "irm bun.sh/install.ps1 | iex"
   ```
 
 ## Instalare

@@ -21,10 +21,11 @@ Dacă întâmpini probleme în rularea sau utilizarea aplicației, verifică sol
 ### 1. Nu se aude nimic când apăs "Vorbește"
 
 - **Cauză 1**: Cheia API Gemini lipsește sau este invalidă.
-  - **Verificare**: Asigură-te că ai fișierul `.env` cu `GEMINI_API_KEY` corect.
+  - **Verificare**: Verifică logurile serverului pentru eroarea `[TTS API] GEMINI_API_KEY missing`. Asigură-te că fișierul `.env` conține `GEMINI_API_KEY` corect.
 - **Cauză 2**: Browserul a blocat redarea audio automată.
-  - **Soluție**: Verifică consola browserului (F12) pentru erori. Unele browsere necesită o interacțiune explicită înainte de a permite redarea audio (deși butonul "Vorbește" este o interacțiune explicită, uneori pot apărea probleme).
-- **Cauză 3**: Volumul dispozitivului este oprit.
+  - **Soluție**: Verifică consola browserului (F12) pentru erori de tip `Audio context blocked`. Interacționează cu pagina (click oriunde) și încearcă din nou.
+- **Cauză 3**: Eroare de procesare pe server.
+  - **Soluție**: Verifică terminalul serverului pentru mesaje de eroare detaliate, de exemplu `[TTS API] Invalid text length` sau erori de la Gemini (`[TTS API] Error: ...`).
 
 ### 2. Eroare "Nu s-a putut încărca vocabularul"
 
@@ -37,3 +38,28 @@ Dacă întâmpini probleme în rularea sau utilizarea aplicației, verifică sol
 - **Soluție**:
   - Asigură-te că rulezi `bun run dev`.
   - Dă refresh forțat în browser (Ctrl+F5 sau Cmd+Shift+R).
+
+## Depanare Avansată (Debugging)
+
+Aplicația include un sistem detaliat de logare pentru a identifica rapid problemele.
+
+### Loguri Server (Terminal)
+
+Urmărește terminalul unde rulează `bun run dev` pentru a vedea:
+
+- **`[Server]`**: Cereri HTTP primite și erori 404.
+- **`[Vocab API]`**: Statusul cererilor către vocabular.
+- **`[TTS API]`**: Detalii despre generarea vocii, inclusiv:
+  - Textul primit pentru procesare.
+  - Statusul comunicării cu Gemini.
+  - Confirmarea conversiei audio.
+
+### Loguri Client (Browser Console)
+
+Deschide Developer Tools (F12) -> Console pentru a vedea:
+
+- **`[Client]`**:
+  - Inițializarea aplicației.
+  - Acțiuni utilizator (click pe cuvinte, schimbare categorii).
+  - Drag & drop events.
+  - Statusul redării audio.

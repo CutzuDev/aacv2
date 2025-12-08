@@ -144,6 +144,7 @@ sentenceArea.addEventListener("dragover", (event) => {
 });
 
 sentenceArea.addEventListener("drop", () => {
+  console.log("[Client] Word dropped into sentence area");
   updateSentenceText();
 });
 
@@ -178,6 +179,7 @@ if (isTouchDevice) {
 }
 
 function renderGrid(): void {
+  console.log(`[Client] Rendering grid for category: ${state.currentCategory}`);
   if (!state.vocabulary.length) {
     wordGrid.textContent = "Se încarcă vocabularul...";
     return;
@@ -185,30 +187,35 @@ function renderGrid(): void {
 
   wordGrid.innerHTML = "";
 
-  state.vocabulary
+  const filtered = state.vocabulary
     .filter((entry) =>
       state.currentCategory === "all"
         ? true
         : entry.type === state.currentCategory
-    )
-    .forEach((entry) => {
-      const tile = document.createElement("button");
-      tile.type = "button";
-      tile.className = `word-tile ${entry.type}`;
-      const emoji = entry.emoji ? `${entry.emoji} ` : "";
-      tile.textContent = `${emoji}${entry.text}`;
-      tile.addEventListener("click", () => {
-        const node = createSentenceWord(entry.text);
-        sentenceArea.appendChild(node);
-        updateSentenceText();
-      });
-      wordGrid.appendChild(tile);
+    );
+
+  console.log(`[Client] Displaying ${filtered.length} words`);
+
+  filtered.forEach((entry) => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = `word-tile ${entry.type}`;
+    const emoji = entry.emoji ? `${entry.emoji} ` : "";
+    tile.textContent = `${emoji}${entry.text}`;
+    tile.addEventListener("click", () => {
+      console.log(`[Client] Word clicked: ${entry.text}`);
+      const node = createSentenceWord(entry.text);
+      sentenceArea.appendChild(node);
+      updateSentenceText();
     });
+    wordGrid.appendChild(tile);
+  });
 }
 
 categoryButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const category = (button.dataset.category as WordCategory | undefined) ?? "all";
+    console.log(`[Client] Category switched to: ${category}`);
     state.currentCategory = category;
     categoryButtons.forEach((btn) => btn.classList.remove("active"));
     button.classList.add("active");
@@ -219,6 +226,7 @@ categoryButtons.forEach((button) => {
 
 
 async function speakWithGemini(text: string): Promise<void> {
+  console.log(`[Client] Requesting TTS for: "${text}"`);
   const response = await fetch("/api/tts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -227,13 +235,17 @@ async function speakWithGemini(text: string): Promise<void> {
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
+    console.error(`[Client] TTS API error: ${response.status}`, errorData);
     throw new Error(errorData.error || "Eroare la generarea vocii");
   }
 
   const data = await response.json();
   if (!data.audio) {
+    console.error("[Client] No audio data in response");
     throw new Error("Nu s-a primit audio de la server");
   }
+
+  console.log(`[Client] Received audio (length: ${data.audio.length}), playing...`);
 
   // Convertește base64 în audio și redă
   const audioBlob = await (await fetch(`data:${data.mimeType};base64,${data.audio}`)).blob();
@@ -242,19 +254,25 @@ async function speakWithGemini(text: string): Promise<void> {
 
   await new Promise<void>((resolve, reject) => {
     audio.onended = () => {
+      console.log("[Client] Audio playback finished");
       URL.revokeObjectURL(audioUrl);
       resolve();
     };
     audio.onerror = () => {
+      console.error("[Client] Audio playback error");
       URL.revokeObjectURL(audioUrl);
       reject(new Error("Eroare la redarea audio"));
     };
-    audio.play().catch(reject);
+    audio.play().catch((err) => {
+      console.error("[Client] Play failed:", err);
+      reject(err);
+    });
   });
 }
 
 speakBtn.addEventListener("click", async () => {
   const text = sentenceText.value.trim();
+  console.log(`[Client] Speak button clicked. Text: "${text}"`);
   if (!text || state.isSpeaking) return;
 
   state.isSpeaking = true;
@@ -281,32 +299,38 @@ clearBtn.addEventListener("click", () => {
 });
 
 async function fetchVocabulary(): Promise<VocabEntry[]> {
+  console.log("[Client] Fetching vocabulary...");
   const response = await fetch("/vocab.ro.json", {
     headers: { "Cache-Control": "no-cache" }
   });
   if (!response.ok) {
+    console.error(`[Client] Failed to fetch vocabulary: ${response.status} ${response.statusText}`);
     throw new Error("Nu s-a putut încărca vocabularul.");
   }
   const payload = (await response.json()) as VocabEntry[];
   if (!Array.isArray(payload)) {
+    console.error("[Client] Invalid vocabulary format");
     throw new Error("Formatul vocabularului nu este valid.");
   }
+  console.log(`[Client] Vocabulary fetched: ${payload.length} words`);
   return payload;
 }
 
 async function init() {
+  console.log("[Client] Initializing app...");
   wordGrid.textContent = "Se încarcă vocabularul...";
 
   try {
     state.vocabulary = await fetchVocabulary();
   } catch (error) {
-    console.error(error);
+    console.error("[Client] Initialization error:", error);
     wordGrid.innerHTML = "<p>Nu s-a putut încărca vocabularul.</p>";
     return;
   }
 
   renderGrid();
   refreshPlaceholder();
+  console.log("[Client] App initialized successfully");
 }
 
 init();

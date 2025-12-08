@@ -45,16 +45,25 @@ const server = Bun.serve({
   port: Number(process.env.PORT) || 3000,
   fetch(request) {
     const url = new URL(request.url);
+    console.log(`[Server] Incoming request: ${request.method} ${url.pathname}`);
 
     if (url.pathname === "/api/tts") {
+      console.log(`[Server] Routing to TTS handler`);
       return ttsHandler(request);
     }
 
     if (url.pathname.startsWith("/api")) {
+      console.log(`[Server] Routing to API handler`);
       return vocabHandler(request);
     }
 
-    return serveStatic(url.pathname);
+    const response = serveStatic(url.pathname);
+    response.then(res => {
+      if (res.status === 404) {
+        console.log(`[Server] 404 Not Found: ${url.pathname}`);
+      }
+    });
+    return response;
   }
 });
 
